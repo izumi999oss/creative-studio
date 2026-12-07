@@ -282,4 +282,7 @@ if __name__ == "__main__":
         port=8080,
         debug=False
     )
-    
+<a class="btn" href="https://wa.me/50933757883" target="_blank">
+  Me contacter sur WhatsApp
+</a>
+
