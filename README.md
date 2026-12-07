@@ -3,9 +3,9 @@ from flask import Flask, request, render_template_string, redirect, session
 import sqlite3
 
 app = Flask(__name__)
-app.secret_key = "ma_cle_secrete_a_changer"
+app.secret_key = "creative_studio_cle_secrete"
 
-ADMIN_PASSWORD = "izumi"
+ADMIN_PASSWORD = "1234"
 DATABASE = "demandes.db"
 
 
@@ -37,38 +37,45 @@ HTML = """
 <title>Creative Studio</title>
 
 <style>
+* { box-sizing: border-box; }
+
 body {
     background: #10101b;
     color: white;
-    font-family: Arial;
+    font-family: Arial, sans-serif;
     margin: 0;
 }
+
 header {
     text-align: center;
-    padding: 25px;
+    padding: 30px 15px;
     background: #19192b;
 }
+
 h1 { color: #b18cff; }
+
 main {
     max-width: 500px;
     margin: 30px auto;
     padding: 15px;
 }
+
 .card {
     background: #202037;
     padding: 25px;
     border-radius: 15px;
 }
+
 input, textarea, select {
     width: 100%;
     padding: 13px;
     margin: 9px 0;
-    box-sizing: border-box;
     background: #111120;
     color: white;
     border: 1px solid #555;
     border-radius: 8px;
 }
+
 button {
     width: 100%;
     padding: 14px;
@@ -78,6 +85,7 @@ button {
     border-radius: 8px;
     font-size: 16px;
 }
+
 p { color: #ccc; }
 </style>
 </head>
@@ -86,7 +94,7 @@ p { color: #ccc; }
 
 <header>
 <h1>✦ CREATIVE STUDIO ✦</h1>
-<p>Exprime tes idées, nous les réalisons !</p>
+<p>Donne vie à tes idées !</p>
 </header>
 
 <main>
@@ -96,23 +104,19 @@ p { color: #ccc; }
 
 {% if success %}
 <p style="color:#75e6a0">
-✓ Demande envoyée avec succès !
+✓ Ta demande a été envoyée avec succès !
 </p>
 {% endif %}
 
 <form action="/envoyer" method="POST">
 
-<input type="text"
-name="nom"
+<input name="nom"
 placeholder="Ton nom"
-maxlength="80"
-required>
+maxlength="80" required>
 
-<input type="text"
-name="contact"
+<input name="contact"
 placeholder="Ton contact WhatsApp"
-maxlength="100"
-required>
+maxlength="100" required>
 
 <select name="categorie" required>
 <option value="">Choisir une création</option>
@@ -120,15 +124,13 @@ required>
 <option value="Sticker">Stickers</option>
 <option value="Logo">Logo</option>
 <option value="Montage">Montage photo</option>
-<option value="Autre">Autre</option>
+<option value="Autre">Autre demande</option>
 </select>
 
-<textarea
-name="description"
+<textarea name="description"
 placeholder="Décris ta demande..."
 maxlength="2000"
-rows="6"
-required></textarea>
+rows="6" required></textarea>
 
 <button type="submit">
 Envoyer ma demande
@@ -175,8 +177,10 @@ input,button {
 
 {% if not logged %}
 <form method="POST">
-<input type="password" name="password"
-placeholder="Mot de passe" required>
+<input type="password"
+name="password"
+placeholder="Mot de passe"
+required>
 <button type="submit">Connexion</button>
 </form>
 
@@ -221,7 +225,7 @@ def envoyer():
 
     categories = ["Image", "Sticker", "Logo", "Montage", "Autre"]
 
-    if not nom or not contact or not description:
+    if not all([nom, contact, description]):
         return "Tous les champs sont obligatoires.", 400
 
     if categorie not in categories:
@@ -273,5 +277,9 @@ def deconnexion():
 
 if __name__ == "__main__":
     initialiser()
-    app.run(host="0.0.0.0", port=8080, debug=False)
+    app.run(
+        host="0.0.0.0",
+        port=8080,
+        debug=False
+    )
     
